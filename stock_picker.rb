@@ -2,7 +2,6 @@ def stock_picker(stocks)
   # Create variables
   max_profit = -Float::INFINITY
   best_days = Array.new(2)
-  pp stocks
   
 
   # Iterate through stocks
@@ -11,14 +10,15 @@ def stock_picker(stocks)
     i = index
     first_day_value = value
     next if i == stocks.length - 1
-    puts "\nIndex #{i} has stock at price #{value}"
     stocks.each_with_index do |value, jndex|
       j = jndex
       second_day_value = value
       profit = second_day_value - first_day_value
       next if j <= i
-      puts "Index #{j} has stock at price #{value}" 
+      
       if (profit > max_profit)
+        puts "\nIndex #{i} has stock at price #{value}"
+        puts "Index #{j} has stock at price #{value}" 
         puts "\nToday's profit $#{profit} is greater than the current max $#{max_profit}"
         best_days = [i, j]
         max_profit = profit
