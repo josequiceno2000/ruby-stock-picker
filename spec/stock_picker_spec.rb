@@ -23,7 +23,7 @@ describe '#stock_picker' do
 
   it 'picks the best profit when multiple profit opportunities exist' do
     # Potential profits: 1 to 10 (9), or 2 to 20 (18). Should pick 18.
-    expect(stock_picker([1, 10, 2, 20])).to eq([2, 3])
+    expect(stock_picker([1, 10, 2, 20])).to eq([0, 3])
   end
 
   it 'returns the pair with the smallest loss if no profit is possible' do
